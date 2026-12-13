@@ -3,157 +3,162 @@
   "WorkspaceRootPath": "F:\\vsrepos\\CustomizeLib.BepInEx\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\modload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\modload.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\mod\\modinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\mod\\modinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\utils\\nativeclassutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\utils\\nativeclassutils.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\interfaces.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{FCE85972-C601-3E31-0F23-6F886044FA5A}|\u89E3\u51B3\u65B9\u6848\u9879{FCE85972-C601-3E31-0F23-6F886044FA5A}|F:\\vsrepos\\CustomizeLib.BepInEx\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}",
+      "RelativeMoniker": "D:0:0:{FCE85972-C601-3E31-0F23-6F886044FA5A}|\u89E3\u51B3\u65B9\u6848\u9879{FCE85972-C601-3E31-0F23-6F886044FA5A}|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6D8C54BE-A989-46D6-A0C5-5E3EB4892669}|Test\\Salmon.BepInEx\\Salmon.BepInEx.csproj|f:\\vsrepos\\customizelib.bepinex\\test\\salmon.bepinex\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6D8C54BE-A989-46D6-A0C5-5E3EB4892669}|Test\\Salmon.BepInEx\\Salmon.BepInEx.csproj|solutionrelative:test\\salmon.bepinex\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\events\\imodtask\\tools.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\events\\imodtask\\tools.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\modreg\\rcustomplantskins.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\modreg\\rcustomplantskins.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\harmony\\plantevent\\saveplantdata_runevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\harmony\\plantevent\\saveplantdata_runevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\modreg\\rcustomplants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\modreg\\rcustomplants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\harmony\\plantevent\\plant_runevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\harmony\\plantevent\\plant_runevent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\components\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\components\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\register\\regloopsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\register\\regloopsystem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\createbulletpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\createbulletpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
     {
-      "Orientation": 1,
+      "Orientation": 0,
       "VerticalTabListWidth": 256,
       "DocumentGroups": [
         {
-          "DockedHeight": 383,
+          "DockedWidth": 200,
           "SelectedChildIndex": 2,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "NativeClassUtils.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Utils\\NativeClassUtils.cs",
-              "RelativeDocumentMoniker": "Lib\\Utils\\NativeClassUtils.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Utils\\NativeClassUtils.cs",
-              "RelativeToolTip": "Lib\\Utils\\NativeClassUtils.cs",
-              "ViewState": "AgIAADsAAAAAAAAAAAASwEsAAAAVAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T10:20:25.167Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ModLoad.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModLoad.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\ModLoad.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModLoad.cs",
-              "RelativeToolTip": "Lib\\Internal\\Tasks\\ModLoad.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAADwv18AAAARAAAAAAAAAA==",
+              "Title": "ModInfo.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Mod\\ModInfo.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Mod\\ModInfo.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Mod\\ModInfo.cs",
+              "RelativeToolTip": "Lib\\Internal\\Mod\\ModInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T10:02:52.688Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T09:10:39.332Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "README.md",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-13T08:42:58.852Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "Interfaces.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Interfaces.cs",
-              "RelativeDocumentMoniker": "Lib\\Interfaces.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Interfaces.cs",
-              "RelativeToolTip": "Lib\\Interfaces.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAApwL0AAAAdAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T09:59:52.981Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Tools.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Events\\IModTask\\Tools.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Events\\IModTask\\Tools.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Events\\IModTask\\Tools.cs",
-              "RelativeToolTip": "Lib\\Internal\\Events\\IModTask\\Tools.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAkAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-24T09:33:42.177Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "Class1.cs",
               "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Test\\Salmon.BepInEx\\Class1.cs",
               "RelativeDocumentMoniker": "Test\\Salmon.BepInEx\\Class1.cs",
               "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Test\\Salmon.BepInEx\\Class1.cs",
               "RelativeToolTip": "Test\\Salmon.BepInEx\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAyAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-23T17:43:31.715Z",
-              "EditorCaption": ""
-            }
-          ]
-        },
-        {
-          "DockedHeight": 17,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "SavePlantData_RunEvent.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\Harmony\\PlantEvent\\SavePlantData_RunEvent.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\Harmony\\PlantEvent\\SavePlantData_RunEvent.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\Harmony\\PlantEvent\\SavePlantData_RunEvent.cs",
-              "RelativeToolTip": "Lib\\Internal\\Patches\\Harmony\\PlantEvent\\SavePlantData_RunEvent.cs",
-              "ViewState": "AgIAAAgAAAAAAAAAAAAqwAkAAABEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-05T04:39:25.073Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T08:41:56.879Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "RegLoopSystem.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\Register\\RegLoopSystem.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\Register\\RegLoopSystem.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\Register\\RegLoopSystem.cs",
-              "RelativeToolTip": "Lib\\Internal\\Tasks\\Register\\RegLoopSystem.cs",
-              "ViewState": "AgIAAEEAAAAAAAAAAAAQwFQAAAADAAAAAAAAAA==",
+              "DocumentIndex": 4,
+              "Title": "RCustomPlants.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
+              "RelativeToolTip": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAwAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-05T04:38:45.817Z"
+              "WhenOpened": "2026-12-12T15:19:03.035Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RCustomPlantSkins.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
+              "RelativeToolTip": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAADwv5MAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T10:52:06.447Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "BulletSkinData.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Components\\BulletSkinData.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Components\\BulletSkinData.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Components\\BulletSkinData.cs",
+              "RelativeToolTip": "Lib\\Internal\\Components\\BulletSkinData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-12T10:51:15.904Z",
+              "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 6,
-              "Title": "Plant_RunEvent.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\Harmony\\PlantEvent\\Plant_RunEvent.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\Harmony\\PlantEvent\\Plant_RunEvent.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\Harmony\\PlantEvent\\Plant_RunEvent.cs",
-              "RelativeToolTip": "Lib\\Internal\\Patches\\Harmony\\PlantEvent\\Plant_RunEvent.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAcwBAAAAAHAAAAAAAAAA==",
+              "Title": "CreateBulletPatch.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\CreateBulletPatch.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\CreateBulletPatch.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\CreateBulletPatch.cs",
+              "RelativeToolTip": "Lib\\Internal\\Patches\\CreateBulletPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA2AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-05T04:38:59.879Z"
+              "WhenOpened": "2026-12-12T10:44:16.974Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "API.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\API.cs",
+              "RelativeDocumentMoniker": "Lib\\API.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\API.cs",
+              "RelativeToolTip": "Lib\\API.cs",
+              "ViewState": "AgIAAI0AAAAAAAAAAAA0wLsAAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T09:34:45.985Z",
+              "OwnerCaption": "%2"
             }
           ]
         }

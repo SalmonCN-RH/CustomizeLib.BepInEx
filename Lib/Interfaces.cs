@@ -12,10 +12,15 @@ using System.Threading.Tasks;
 namespace CustomizeLib.BepInEx
 {
     #region Mod事件
+    public interface IOrderTask
+    {
+        public int GetOrder() => CuLibPriority.Default;
+    }
+
     /// <summary>
     /// 所有 Task 的基类
     /// </summary>
-    public partial interface IModTask
+    public partial interface IModTask : IOrderTask
     {
         /// <summary>
         /// 缓存数据
@@ -27,11 +32,6 @@ namespace CustomizeLib.BepInEx
         }
 
         /// <summary>
-        /// 加载顺序, 值小的优先
-        /// </summary>
-        public int GetOrder() => CuLibPriority.Default;
-
-        /// <summary>
         /// 当触发时
         /// </summary>
         public void Do();
@@ -40,18 +40,18 @@ namespace CustomizeLib.BepInEx
         /// 获取缓存数据
         /// </summary>
         /// <returns>数据</returns>
-        public object GetCachedData() => CachedDatas[GetType()];
+        public object GetCachedData() => CachedDatas[this];
         /// <summary>
         /// 获取缓存数据
         /// </summary>
         /// <typeparam name="T">转换类型</typeparam>
         /// <returns>数据</returns>
-        public T GetCachedData<T>() => (T)CachedDatas[GetType()];
+        public T GetCachedData<T>() => (T)CachedDatas[this];
         /// <summary>
         /// 设置缓存数据
         /// </summary>
         /// <param name="data">数据</param>
-        public void SetCachedData(object data) => CachedDatas[GetType()] = data; 
+        public void SetCachedData(object data) => CachedDatas[this] = data; 
     }
 
     /// <summary>
@@ -139,21 +139,15 @@ namespace CustomizeLib.BepInEx
         public TDelegate[] Originals
         {
             get => CachedData.Originals;
-            set => CachedData = new()
-            {
-                Originals = value,
-                CallingIdx = CachedData.CallingIdx
-            };
+            set => CachedData = new() { Originals = value };
         }
-        public uint CallingIdx
-        {
-            get => CachedData.CallingIdx;
-            set => CachedData = new()
-            {
-                Originals = CachedData.Originals,
-                CallingIdx = value
-            };
-        }
+
+        /// <summary>
+        /// 获取当前正在执行的调用的槽位索引, 线程安全且支持重入
+        /// </summary>
+        /// <exception cref="InvalidOperationException">当前不处于该 Hook 的调用中</exception>
+        public uint CallingIdx => IVTableHook<TDelegate>.GetCurrentIdx(this);
+
 
         public VTableHookTarget[] GetHookTargets();
         public TDelegate GetHookFunction();
@@ -175,42 +169,6 @@ namespace CustomizeLib.BepInEx
     }
     #endregion
 
-    #region 游戏事件
-    /// <summary>
-    /// 注册二创的接口
-    /// </summary>
-    public partial interface IModData { }
-
-    public partial interface IGenericModData : IModData { }
-
-    /// <summary>
-    /// 二创植物
-    /// </summary>
-    /// <typeparam name="TBase">植物基类</typeparam>
-    public partial interface IModPlant<TBase> : IGenericModData where TBase : Plant 
-    {
-        public CustomPlant CustomPlant { get; }
-        public CustomPlantAlmanac? CustomPlantAlmanac { get; }
-    }
-
-    public interface IPlantEventBase { }
-
-    /// <summary>
-    /// 植物事件
-    /// </summary>
-    public partial interface IPlantEvent<TBase> : IPlantEventBase where TBase : Plant
-    {
-        public int GetOrder() => CuLibPriority.Default;
-
-        public void OnUpdate() { }
-        public void OnFixedUpdate() { }
-        public void DieEvent(Plant.DieReason reason = Plant.DieReason.Default) { }
-        public void DieEventMustExecute(Plant.DieReason reason = Plant.DieReason.Default) { }
-        public void BeforeSerialized(SavePlantData data) { }
-        public void AfterDeserialized(SavePlantData data) { }
-    }
-    #endregion
-
     #region 实现接口
     /// <summary>
     /// ModTask 的 callback 基类
@@ -218,6 +176,19 @@ namespace CustomizeLib.BepInEx
     public partial interface ITaskCallback
     {
         public void Execute(object?[] args);
+    }
+
+    /// <summary>
+    /// 注册事件
+    /// </summary>
+    public partial interface IRegister : IOrderTask
+    {
+        public void Register();
+    }
+
+    public partial interface IDataKeyFormatter
+    {
+        public string FormatKey(string key);
     }
     #endregion
 }

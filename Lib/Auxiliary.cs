@@ -88,8 +88,8 @@ namespace CustomizeLib.BepInEx
 
                 public KeyComparer()
                 {
-                    EqualsFunc = typeof(TKey).GetMethod(nameof(object.Equals), Utils.TypeUtils.DefaultFlag.RemoveStatic(), [typeof(TKey)])!;
-                    GetHashCodeFunc = typeof(TKey).GetMethod(nameof(object.GetHashCode), Utils.TypeUtils.DefaultFlag.RemoveStatic(), [])!;
+                    EqualsFunc = typeof(TKey).GetMethod(nameof(object.Equals), Utils.Type.DefaultFlag.RemoveStatic(), [typeof(TKey)])!;
+                    GetHashCodeFunc = typeof(TKey).GetMethod(nameof(object.GetHashCode), Utils.Type.DefaultFlag.RemoveStatic(), [])!;
                 }
 
                 public bool Equals(TKey? x, TKey? y) => (bool)EqualsFunc.Invoke(x, [y])!;
@@ -123,6 +123,24 @@ namespace CustomizeLib.BepInEx
             Status = status;
             return this;
         }
+    }
+    #endregion
+
+    #region FunctionComparer<T>
+    /// <summary>
+    /// 自定义函数字典比较器
+    /// </summary>
+    /// <typeparam name="T">类型</typeparam>
+    /// <param name="equals">Equals 函数</param>
+    /// <param name="getHashCode">GetHashCode 函数</param>
+    public class FunctionComparer<T>(Func<T?, T?, bool> equals, Func<T, int> getHashCode) : IEqualityComparer<T>
+    {
+        private Func<T?, T?, bool> EqualsFunction { get; set; } = equals;
+        private Func<T, int> GetHashCodeFunction { get; set; } = getHashCode;
+
+        public bool Equals(T? x, T? y) => EqualsFunction(x, y);
+
+        public int GetHashCode([DisallowNull] T obj) => GetHashCodeFunction(obj);
     }
     #endregion
 }

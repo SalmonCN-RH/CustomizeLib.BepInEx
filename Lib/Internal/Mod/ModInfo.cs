@@ -8,12 +8,12 @@ namespace CustomizeLib.BepInEx.Internal.Mod
 {
     internal static class ModInfo
     {
-        internal const string Core_NAME = "PVZCustomization-Remake";
-        internal const string Core_GUID = "salmon.inf75.pvzcustomization.remake";
-        internal const string Core_VER = "3.9";
+        internal const string Core_NAME = "CustomizeLib";
+        internal const string Core_GUID = "salmon.customizelib.remake";
+        internal const string Core_VER = "4.2";
 
-        internal const string PreInit_NAME = "PVZCustomization.PreInit";
-        internal const string PreInit_GUID = "salmon.inf75.pvzcustomization.preinit";
-        internal const string PreInit_VER = "3.9";
+        internal const string PreInit_NAME = "CustomizeLib.PreInit";
+        internal const string PreInit_GUID = "salmon.customize.preinit";
+        internal const string PreInit_VER = "4.2";
     }
 }

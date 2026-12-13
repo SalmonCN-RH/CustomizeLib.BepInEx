@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,5 +6,62 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+	<ItemGroup>
+		<Reference Remove="@(Reference)" />
+	</ItemGroup>
 
+	<ItemGroup>
+		<Reference Include="AsmResolver">
+			<HintPath>..\..\Lib\Resources\AsmResolver.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="AsmResolver.DotNet">
+			<HintPath>..\..\Lib\Resources\AsmResolver.DotNet.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="AsmResolver.PE">
+			<HintPath>..\..\Lib\Resources\AsmResolver.PE.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="AsmResolver.PE.File">
+			<HintPath>..\..\Lib\Resources\AsmResolver.PE.File.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="AssetRipper.CIL">
+			<HintPath>..\..\Lib\Resources\AssetRipper.CIL.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="AssetRipper.Primitives">
+			<HintPath>..\..\Lib\Resources\AssetRipper.Primitives.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="Cpp2IL.Core">
+			<HintPath>..\..\Lib\Resources\Cpp2IL.Core.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="Disarm">
+			<HintPath>..\..\Lib\Resources\Disarm.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="Gee.External.Capstone">
+			<HintPath>..\..\Lib\Resources\Gee.External.Capstone.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="Iced">
+			<HintPath>..\..\Lib\Resources\Iced.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="LibCpp2IL">
+			<HintPath>..\..\Lib\Resources\LibCpp2IL.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="StableNameDotNet">
+			<HintPath>..\..\Lib\Resources\StableNameDotNet.dll</HintPath>
+			
+		</Reference>
+		<Reference Include="WasmDisassembler">
+			<HintPath>..\..\Lib\Resources\WasmDisassembler.dll</HintPath>
+			
+		</Reference>
+	</ItemGroup>
 </Project>

@@ -13,6 +13,12 @@
   <ItemGroup>
     <ProjectReference Include="..\Patcher\BepInPriority.BepInEx\BepInPriority.BepInEx.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Reference Update="F:\vsrepos\CustomizeLib.BepInEx\OtherLib\NativeILHook.Deps.AssetRipper.Primitives.nih.dll">
+      <Aliases></Aliases>
+    </Reference>
+  </ItemGroup>
 	<PropertyGroup>
 		<ImplicitUsings>disable</ImplicitUsings>
 	</PropertyGroup>

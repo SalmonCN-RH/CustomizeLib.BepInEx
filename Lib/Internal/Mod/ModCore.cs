@@ -5,7 +5,7 @@ using System.Reflection;
 namespace CustomizeLib.BepInEx.Internal.Mod
 {
     [BepInPlugin(ModInfo.Core_GUID, ModInfo.Core_NAME, ModInfo.Core_VER)]
-    [BepInPriority(BepInPriority.High + 1)]
+    [BepInPriority(BepInPriority.High)]
     internal class ModCore : BasePlugin
     {
         internal static ModCore Instance { get; private set; } = null!;
@@ -14,12 +14,12 @@ namespace CustomizeLib.BepInEx.Internal.Mod
         {
             Instance = this;
 
-            var dlls = Utils.TypeUtils.GetAllAssemblies();
+            var dlls = Utils.Type.GetAllAssemblies();
 
-            var methods = Utils.TypeUtils.GetAllMethods(
-                types: [.. Utils.TypeUtils.GetAllDerivedTypes<ILoadTask>(Utils.TypeUtils.GetAllAssemblies()).Where(t => !t.IsGenericType), 
-                        .. Utils.TypeUtils.GetAllDerivedTypes<IGenericTask>(Utils.TypeUtils.GetAllAssemblies()).Where(t => !t.IsGenericType)],
-                filter: (t) => Utils.TypeUtils.TryGetMethodWithFlag(t, "RunAll", Utils.TypeUtils.DefaultDeclaredOnly));
+            var methods = Utils.Type.GetAllMethods(
+                types: [.. Utils.Type.GetAllDerivedTypes<ILoadTask>(Utils.Type.GetAllAssemblies()).Where(t => !t.IsGenericType), 
+                        .. Utils.Type.GetAllDerivedTypes<IGenericTask>(Utils.Type.GetAllAssemblies()).Where(t => !t.IsGenericType)],
+                filter: (t) => Utils.Type.TryGetMethodWithFlag(t, "RunAll", Utils.Type.DefaultDeclaredOnly));
             foreach (var method in methods)
             {
                 try
@@ -28,9 +28,9 @@ namespace CustomizeLib.BepInEx.Internal.Mod
                 }
                 catch (Exception ex)
                 {
-                    Logger.LogError(
+                    LibLogger.LogError(
                         $"Error in execute ILoadTask or IGenericTask: \n" +
-                        Utils.ExceptionUtils.FormatException(ex));
+                        Utils.Exception.FormatException(ex));
                 }
             }
 

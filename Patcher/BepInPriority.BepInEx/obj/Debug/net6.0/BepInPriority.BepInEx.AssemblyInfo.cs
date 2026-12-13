@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BepInPriority.BepInEx")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56a9872654ea8459716082737615b8bca4c12517")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88f035dc0aae442660bfe4584f9269a9dfbdc342")]
 [assembly: System.Reflection.AssemblyProductAttribute("BepInPriority.BepInEx")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BepInPriority.BepInEx")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

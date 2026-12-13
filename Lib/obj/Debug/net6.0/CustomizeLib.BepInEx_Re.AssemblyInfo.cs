@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CustomizeLib.BepInEx_Re")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+427ee7ca0be930d673be2e25e30d59c977681e72")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+88f035dc0aae442660bfe4584f9269a9dfbdc342")]
 [assembly: System.Reflection.AssemblyProductAttribute("CustomizeLib.BepInEx_Re")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CustomizeLib.BepInEx_Re")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

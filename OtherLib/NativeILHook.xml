@@ -1,0 +1,738 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>NativeILHook</name>
+    </assembly>
+    <members>
+        <member name="T:NativeILHook.CodeInstruction">
+            <summary>
+            A single IL instruction exposed to transpilers. Mirrors the shape of HarmonyX's
+            <c>CodeInstruction</c>, but additionally carries the native address of the ISIL instruction
+            that produced it, so a patch can be lowered to a real hook site in GameAssembly.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.OpCode">
+            <summary>The CIL opcode.</summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.Operand">
+            <summary>Operand as AsmResolver stores it (int, string, IMethodDescriptor, CilInstructionLabel, ...).</summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.OriginalIndex">
+            <summary>0-based index in the original CilMethodBody.Instructions; -1 for a newly inserted instruction.</summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.HasNativeAddress">
+            <summary>True when this instruction has a real native address (cilmap.tsv anchored it).</summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.IsPlaceholder">
+            <summary>
+            True for visible [UNRESOLVED] markers, NoteDecompilerIssue calls and opaque proxy calls.
+            The engine refuses to let a transpiler silently remove these.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.Original">
+            <summary>Original CilInstruction, kept so branch labels and descriptors survive a rewrite.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeInstruction.New(AsmResolver.PE.DotNet.Cil.CilOpCode,System.Object)">
+            <summary>Create a fresh (unanchored) instruction, e.g. for insertion.</summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.OpCodeName">
+            <summary>
+            Opcode name as a plain string (e.g. "Ldc_I4"). Hosts that consume the standalone DLL do not
+            need a compile-time reference to AsmResolver in order to inspect instructions.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.CodeInstruction.IsLdcI4">
+            <summary>True for the most common transpiler target, <c>ldc.i4</c>.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeInstruction.NewByName(System.String,System.Object)">
+            <summary>
+            Create an instruction by opcode name without referencing AsmResolver types at compile time.
+            Useful when the library itself was loaded from an embedded resource / byte[].
+            </summary>
+        </member>
+        <member name="M:NativeILHook.CodeInstruction.WithOperand(System.Object)">
+            <summary>Copy with a different operand, keeping the native anchor of the original.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeInstruction.ToString">
+            <summary>Human-readable form used in hook plans and error messages.</summary>
+        </member>
+        <member name="T:NativeILHook.CodeMatch">
+            <summary>A predicate describing one instruction in a matcher pattern.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.Any(System.String)">
+            <summary>Matches exactly one instruction, whatever it is.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.ByPredicate(System.Func{NativeILHook.CodeInstruction,System.Boolean},System.String)">
+            <summary>
+            Create a predicate match WITHOUT making the caller resolve AsmResolver types. A plain
+            <c>new CodeMatch(...)</c> forces the C# compiler to consider the CilOpCode / CilCode
+            overloads, which a host that only ships NativeILHook.Standalone.dll does not reference.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.ByOpCodeName(System.String,System.Object)">
+            <summary>Match an opcode by name ("Ldc_I4", "Nop", "Ldstr", ...), optionally by operand.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.CallTo(System.String)">
+            <summary>Matches a call whose operand contains the given type/method name fragment.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.LoadsString(System.String)">
+            <summary>Matches an ldstr whose text contains the fragment.</summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatch.Anchored(System.String)">
+            <summary>Matches only instructions that have a real native anchor.</summary>
+        </member>
+        <member name="T:NativeILHook.IlHookMatchException">
+            <summary>Thrown when a pattern did not match and the caller asked to fail loudly.</summary>
+        </member>
+        <member name="T:NativeILHook.CodeMatcher">
+            <summary>
+            HarmonyX-style fluent matcher over the recovered CIL stream. A failed match sets IsValid=false
+            instead of silently doing nothing; call ThrowIfInvalid to make that a hard error.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.CodeMatcher.Repeat(System.Action{NativeILHook.CodeMatcher},System.Int32)">
+            <summary>Repeat an action while it keeps making progress. Restores a usable position on exit.</summary>
+        </member>
+        <member name="T:NativeILHook.HookLibrary">
+             <summary>
+             Identifies the shipped library build and makes the embedded-dependency resolver explicit.
+             A host can consume either the plain <c>NativeILHook.dll</c> (dependencies from the app's
+             NuGet graph) or <c>NativeILHook.Standalone.dll</c> (dependencies bundled as resources).
+            
+             Everything here works when this assembly itself was loaded from memory
+             (<c>Assembly.Load(byte[])</c> / <c>AssemblyLoadContext.LoadFromStream</c>): no API on this
+             type reads <c>Assembly.Location</c> or any path relative to the DLL.
+             </summary>
+        </member>
+        <member name="P:NativeILHook.HookLibrary.AssemblyName">
+            <summary>The assembly name of the DLL actually loaded by the host.</summary>
+        </member>
+        <member name="P:NativeILHook.HookLibrary.TargetFramework">
+            <summary>Framework this exact DLL was compiled for, read from metadata at runtime.</summary>
+        </member>
+        <member name="P:NativeILHook.HookLibrary.IsDynamicallyLoaded">
+            <summary>
+            True when the library was loaded from a byte[]/stream as an embedded resource, in which
+            case <c>Assembly.Location</c> is empty and path-based resource lookup would fail.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookLibrary.BundledDependencies">
+            <summary>Plain build: dependencies come from the host's NuGet/PackageReference graph.</summary>
+        </member>
+        <member name="M:NativeILHook.HookLibrary.EnsureDependencies">
+            <summary>
+            Explicitly initialize this library's dependencies. Safe to call repeatedly; also called
+            from <see cref="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,NativeILHook.HookInitOptions)"/> so a host
+            never has to rely on module-initializer timing (which is fragile for byte[]-loaded DLLs).
+            Returns a short description of what was registered.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.GameAssemblyImage">
+            <summary>
+            Minimal PE32+ reader used to fetch the real machine-code window at an RVA. The sidecar's
+            native_bytes column holds only the first instruction (that is all a CIL instruction maps to),
+            which is too short to decide whether a 14-byte inline-hook stub can be placed. Supplying the
+            original GameAssembly.dll lets the engine decode whole instruction boundaries instead of guessing.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.GameAssemblyImage.Path">
+            <summary>Label describing where the bytes came from (a file name, or a memory bundle).</summary>
+        </member>
+        <member name="M:NativeILHook.GameAssemblyImage.FromBytes(System.Byte[],System.String)">
+            <summary>
+            Parse raw PE bytes already held in memory. This is the runtime path: the bytes can come
+            from a <see cref="T:NativeILHook.HookBundle"/>, an embedded resource, or a caller-supplied byte[].
+            The image is only ever READ for instruction-boundary analysis; nothing is written back.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.GameAssemblyImage.Load(System.String)">
+            <summary>
+            Offline convenience: read the file into memory once, then use the exact same in-memory
+            parser. Nothing is ever written to the file.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.GameAssemblyImage.ReadRva(System.UInt64,System.Int32)">
+            <summary>Read up to <paramref name="length"/> bytes starting at an RVA (zero-padded if short).</summary>
+        </member>
+        <member name="T:NativeILHook.IIlHookDetourBackend">
+             <summary>
+             Runtime detour provider supplied by the host plugin (BepInEx / Il2CppInterop / a native
+             injector). NativeILHook NEVER writes to the game process, to GameAssembly.dll on disk, or to
+             any file: it only computes addresses and hands them to this interface when the host explicitly
+             calls <see cref="M:NativeILHook.HookPlan.Apply(NativeILHook.IIlHookDetourBackend,System.IntPtr)"/>.
+            
+             Typical implementations wrap Dobby, MinHook, or HarmonyX's NativeDetourMethodPatcher.
+             </summary>
+        </member>
+        <member name="M:NativeILHook.IIlHookDetourBackend.Hook(System.IntPtr,System.String,System.Byte[])">
+            <summary>
+            Install an inline detour at <paramref name="address"/> and return the original-function
+            pointer / trampoline, or <see cref="F:System.IntPtr.Zero"/> on failure.
+            <paramref name="callbackId"/> identifies which CIL-level change this site came from; the
+            callback body (register/stack/return-value rewrite) is the host's responsibility.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IIlHookDetourBackend.WriteBytes(System.IntPtr,System.Byte[],System.Byte[])">
+            <summary>Apply a plain in-memory byte patch (whole native instruction NOP).</summary>
+        </member>
+        <member name="T:NativeILHook.HookSiteResult">
+            <summary>Outcome of applying one hook site. Unsupported sites always return Success=false.</summary>
+        </member>
+        <member name="T:NativeILHook.HookPlan">
+            <summary>
+            An in-memory hook plan. Nothing here is persisted to disk: every "writer" returns a string
+            that the caller may log, embed, or serialize however it wants.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.Apply(NativeILHook.IIlHookDetourBackend,System.IntPtr)">
+             <summary>
+             Apply every site in memory using the host's detour backend. No file is written and no
+             assembly on disk is modified. This is the HarmonyX-style "Patch()" moment: the plan is
+             executed against the loaded GameAssembly.dll image in the live process.
+            
+             Unsupported sites come back as Success=false with their reason, so no transpiler change is
+             ever silently dropped.
+             </summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.Apply(NativeILHook.IIlHookDetourBackend)">
+            <summary>Convenience overload using the runtime base captured during Init(Process).</summary>
+        </member>
+        <member name="P:NativeILHook.HookPlan.SourceLabel">
+            <summary>Label of the in-memory data source (a bundle name), never a filesystem path.</summary>
+        </member>
+        <member name="P:NativeILHook.HookPlan.SourceDirectory">
+            <summary>Compatibility alias; kept for callers written against 1.x. Not a directory.</summary>
+        </member>
+        <member name="P:NativeILHook.HookPlan.RuntimeImageBase">
+            <summary>Loaded GameAssembly.dll base observed during Init(Process), if any.</summary>
+        </member>
+        <member name="P:NativeILHook.HookPlan.DirectlyApplicable">
+            <summary>Sites that can be applied with a plain memory write, no detour needed.</summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.ToJson">
+            <summary>JSON representation, returned as a string. Nothing is written to disk.</summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.ToDobbyTsv">
+            <summary>Dobby-compatible manifest as a string (one row per inline-hook candidate).</summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.ToBytePatchTsv">
+            <summary>Plain byte-patch manifest as a string.</summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.ToRuntimeShimSource">
+            <summary>
+            Optional zero-dependency C# source for a minimal game plugin that does NOT ship this
+            library. It carries the full site table and routes each site through an
+            IIlHookDetourBackend the plugin supplies. Returned as a string - never written to a file.
+            Most hosts should simply call HookPlan.Apply(backend, base) inside the game instead.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.NormHex(System.String)">
+            <summary>Normalize hex to an even-length uppercase string the generated shim can parse.</summary>
+        </member>
+        <member name="M:NativeILHook.HookPlan.Cs(System.String)">
+            <summary>Produce a safe C# string literal (including the quotes).</summary>
+        </member>
+        <member name="T:NativeILHook.HookBundleOptions">
+            <summary>
+            Build-time options for <see cref="M:NativeILHook.HookBundle.FromDirectory(System.String,NativeILHook.HookBundleOptions)"/>. Reading a recovery output
+            directory is the ONLY place this library ever touches the filesystem for input, and it is
+            intended to run while the plugin is being built (the resulting bytes are embedded as a
+            resource). At runtime Init consumes an in-memory bundle and never needs that directory.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookBundleOptions.IncludeGameAssembly">
+            <summary>
+            Include the raw GameAssembly.dll PE bytes so the engine can do full 14-byte
+            instruction-boundary analysis without reading any file at runtime. Off by default because
+            the file can be hundreds of MiB; the sidecar's native_bytes column is enough for planning.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookBundleOptions.ExtraFiles">
+            <summary>Additional files to include (absolute or relative to the directory).</summary>
+        </member>
+        <member name="P:NativeILHook.HookBundleOptions.ExtraExtensions">
+            <summary>Extra file extensions to include beyond tsv/json/txt/md/xml.</summary>
+        </member>
+        <member name="T:NativeILHook.HookBundle">
+             <summary>
+             A self-contained, in-memory package of a Cpp2IL <c>dll_il_recovery</c> output: the sidecar
+             TSVs and the recovered DLLs. It is the ONLY input the runtime hook library needs.
+            
+             The library never writes this to disk. Typical usage is to embed the serialized bundle (or the
+             individual files) as an assembly resource and call
+             <c>HookRuntime.Init(Process.GetCurrentProcess(), HookBundle.FromEmbeddedResource(...))</c>
+             inside the game process. This also works when NativeILHook.dll itself was loaded from memory
+             with <c>Assembly.Load(byte[])</c> and therefore has no <c>Assembly.Location</c>.
+             </summary>
+        </member>
+        <member name="F:NativeILHook.HookBundle.DefaultResourceName">
+            <summary>Default logical name for a single serialized bundle embedded in an assembly.</summary>
+        </member>
+        <member name="F:NativeILHook.HookBundle.EntryResourcePrefix">
+            <summary>Prefix used when individual recovery files are embedded as separate resources.</summary>
+        </member>
+        <member name="F:NativeILHook.HookBundle.NativeImageEntry">
+            <summary>Special entry holding raw GameAssembly.dll bytes (never loaded as a managed module).</summary>
+        </member>
+        <member name="P:NativeILHook.HookBundle.Files">
+            <summary>All entries as raw bytes, keyed by file name (e.g. "methods.tsv", "Assembly-CSharp.dll").</summary>
+        </member>
+        <member name="P:NativeILHook.HookBundle.DllNames">
+            <summary>Managed modules to load with AsmResolver. GameAssembly.dll is deliberately excluded.</summary>
+        </member>
+        <member name="P:NativeILHook.HookBundle.GameAssemblyBytes">
+            <summary>Raw GameAssembly.dll PE bytes, if the bundle carries them. Used only for read-only analysis.</summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.FromDirectory(System.String,NativeILHook.HookBundleOptions)">
+            <summary>
+            Build a bundle from an on-disk recovery output directory. This is a BUILD-TIME helper:
+            call it while producing the plugin, then embed <see cref="M:NativeILHook.HookBundle.ToBytes(System.Boolean)"/> as a resource.
+            It only reads files; it never creates or modifies anything.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.FromFileMap(System.Collections.Generic.IEnumerable{System.Collections.Generic.KeyValuePair{System.String,System.Byte[]}},System.String)">
+            <summary>Build a bundle from an arbitrary in-memory file map. No filesystem access at all.</summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.ToBytes(System.Boolean)">
+            <summary>Serialize to a compact byte[] suitable for an EmbeddedResource. Never touches disk.</summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.FromEmbeddedResource(System.Reflection.Assembly,System.String)">
+            <summary>
+            Load a serialized bundle from an assembly resource. Uses the Assembly object, not its
+            Location, so it works for assemblies loaded with Assembly.Load(byte[]) / LoadFromStream.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.FromManifestEntries(System.Reflection.Assembly,System.String)">
+            <summary>
+            Build a bundle from individual embedded resources whose logical names share a prefix,
+            e.g. "MyPlugin.Recovery.methods.tsv" -> "methods.tsv". Handy when a plugin embeds the
+            Cpp2IL output files directly with &lt;EmbeddedResource ... LogicalName="..." /&gt;.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookBundle.TryDefault(System.Reflection.Assembly)">
+            <summary>
+            The default source for a parameterless Init: a single serialized bundle resource, or a set
+            of per-file resources. Returns null when the library was built without embedded data.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.HookSite">
+            <summary>
+            A lowerable hook site. "byte-patch" sites can be applied with a plain memory write through
+            <see cref="M:NativeILHook.IIlHookDetourBackend.WriteBytes(System.IntPtr,System.Byte[],System.Byte[])"/>; "inline-hook" sites need a callback address and
+            a trampoline supplied by <see cref="M:NativeILHook.IIlHookDetourBackend.Hook(System.IntPtr,System.String,System.Byte[])"/> (Dobby / MinHook / HarmonyX
+            NativeDetourMethodPatcher). The library itself never writes to the game process or any file.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookSite.AnchorPrecision">
+            <summary>exact = this CIL instruction starts the ISIL instruction; isil-range = it is one of
+            several CIL instructions emitted by that ISIL; nearest = NO exact anchor, RVA is only a
+            reference and the site is unsupported.</summary>
+        </member>
+        <member name="T:NativeILHook.HookInitOptions">
+            <summary>
+            Options for <see cref="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,NativeILHook.HookInitOptions)"/>. Every input is an
+            in-memory object; the only optional filesystem access is a READ of the game's own
+            GameAssembly.dll for fingerprinting (it is never written to).
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.Bundle">
+            <summary>An already-built memory bundle. Highest priority.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.BundleBytes">
+            <summary>Serialized bundle bytes (e.g. read from your plugin's embedded resource).</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.BundleStream">
+            <summary>Stream containing a serialized bundle. Read into memory, never written.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.ResourceAssembly">
+            <summary>Assembly to look for embedded resources in. Defaults to the plugin's entry assembly, then this library.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.ResourceName">
+            <summary>Logical name of a single serialized bundle resource.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.ManifestEntriesPrefix">
+            <summary>
+            When set, build the bundle from all resources with this prefix instead of a single blob,
+            e.g. "MyPlugin.Recovery." -> "methods.tsv", "cilmap.tsv", "Assembly-CSharp.dll", ...
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.GameAssemblyBase">
+            <summary>Explicit loaded base (cross-bitness / remote process). Zero = discover from the process.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.GameAssemblyPath">
+            <summary>Optional READ-ONLY path of GameAssembly.dll for fingerprint verification.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.GameAssemblyImage">
+            <summary>
+            Raw GameAssembly.dll PE bytes in memory. Used both as the binary the Cpp2IL recovery pipeline
+            loads AND for fingerprint / read-only instruction-boundary analysis, so a host can run with
+            zero filesystem access. Required when <see cref="P:NativeILHook.HookInitOptions.UnityVersion"/> is set (runtime recovery mode).
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.MetadataBytes">
+            <summary>Raw global-metadata.dat bytes in memory. Required in runtime recovery mode.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.MetadataPath">
+            <summary>Optional read-only path of global-metadata.dat (used only when MetadataBytes is null).</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.UnityVersion">
+            <summary>
+            Unity version of the game. When set, NativeILHook runs the Cpp2IL recovery pipeline in
+            process: a hook target that is not yet recovered is built on demand instead of requiring a
+            pre-built bundle. Requires <see cref="P:NativeILHook.HookInitOptions.GameAssemblyImage"/> (or <see cref="P:NativeILHook.HookInitOptions.GameAssemblyPath"/>)
+            and <see cref="P:NativeILHook.HookInitOptions.MetadataBytes"/> (or <see cref="P:NativeILHook.HookInitOptions.MetadataPath"/>).
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookInitOptions.StrictFingerprint">
+            <summary>Refuse to initialize when the binary fingerprint does not match the bundle.</summary>
+        </member>
+        <member name="T:NativeILHook.HookInitialization">
+            <summary>
+            Everything Init established. Kept as an explicit object so callers can inspect what was bound
+            instead of relying on implicit/lazy initialization inside a constructor.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.HookInitialization.GameAssemblyPath">
+            <summary>Read-only path used for fingerprinting, if the module exposed one.</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitialization.GameAssemblyBase">
+            <summary>ACTUALLY LOADED module base, not the PE ImageBase (ASLR rebases it).</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitialization.DataSource">
+            <summary>In-memory data source description (never a filesystem directory).</summary>
+        </member>
+        <member name="P:NativeILHook.HookInitialization.DependencyInfo">
+            <summary>Diagnostics for the "DLL loaded as an embedded resource" scenario.</summary>
+        </member>
+        <member name="T:NativeILHook.HookInstallResult">
+            <summary>Result of a one-call HarmonyX-style <see cref="M:NativeILHook.HookRuntime.Install(NativeILHook.MethodSpec,NativeILHook.Transpiler,NativeILHook.IIlHookDetourBackend)"/>.</summary>
+        </member>
+        <member name="T:NativeILHook.HookRuntime">
+             <summary>
+             Explicit entry point for the library. Nothing is initialized implicitly: Patch / Save /
+             ListTargets / Callees all require a prior Init(Process) call.
+            
+             Init does ALL dependency setup in memory: it registers the embedded-dependency resolver
+             (so a byte[]-loaded DLL works), resolves the hook data bundle from embedded resources or a
+             caller-supplied byte[]/stream, binds a live process, verifies the binary fingerprint, and
+             builds the sidecar index plus the in-memory AsmResolver modules. It never creates, copies, or
+             modifies any file. Applying hooks is a separate, explicit host action through
+             <see cref="T:NativeILHook.IIlHookDetourBackend"/>.
+             </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.RequireInitialized">
+            <summary>Throw when not initialized, for use by host integrations.</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process)">
+            <summary>
+            Initialize using the bundle embedded in the plugin (or in this library when built with
+            -p:HookDataDir / -p:HookBundleFile). No arguments, no filesystem path.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,NativeILHook.HookInitOptions)">
+            <summary>Full control over the in-memory inputs.</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,System.String,System.String,System.Boolean)">
+            <summary>
+            Legacy offline convenience: read a Cpp2IL output directory into a memory bundle once.
+            Runtime plugins should embed the bundle instead (see <see cref="T:NativeILHook.HookBundle"/>).
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,System.IntPtr,System.String,System.String,System.Boolean)">
+            <summary>Legacy overload with an explicit loaded base.</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,System.Byte[],System.Byte[],AssetRipper.Primitives.UnityVersion,System.String,System.Boolean)">
+            <summary>
+            Runtime-recovery entry point: pass the game's GameAssembly.dll + global-metadata.dat + Unity
+            version and NativeILHook will build recovery data on demand. Hook targets that are not yet
+            recovered are decompiled in process the first time they are hooked, so the consumer needs no
+            pre-built bundle and no separate CLI step. The game binary is read only to recover IL and is
+            never modified.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Init(System.Diagnostics.Process,System.String,System.String,AssetRipper.Primitives.UnityVersion,System.Boolean)">
+            <summary>Runtime-recovery entry point reading the game binary + metadata from disk (read-only).</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Reset">
+            <summary>Clear the initialization (useful for tests or when switching games in one process).</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.EnsureRecovered(NativeILHook.MethodSpec)">
+            <summary>
+            Return the engine that can patch <paramref name="target"/>. If the target is already recovered
+            in the current engine, that engine is returned unchanged. Otherwise, when NativeILHook was
+            initialized in runtime-recovery mode, the target (and every previously recovered target) is
+            decompiled in process, the engine is rebound to the new bundle, and the fresh engine is
+            returned. Throws a clear error when the target is not recovered and no recovery is available.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Rebind(NativeILHook.HookBundle)">
+            <summary>Replace the in-memory engine + bundle (used after an on-demand recovery).</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Save">
+            <summary>Build the in-memory hook plan. No file is written.</summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Apply(NativeILHook.IIlHookDetourBackend)">
+            <summary>
+            Apply the current plan through the host's detour backend, using the loaded base Init found.
+            This is the only operation that can affect the live game process, and only because the
+            host explicitly supplied the backend. Nothing is written to any file.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Install(NativeILHook.MethodSpec,NativeILHook.Transpiler,NativeILHook.IIlHookDetourBackend)">
+            <summary>
+            HarmonyX-style one-call install: transpile, lower to native sites, and hand them to the
+            backend. All state stays in memory; unsupported sites are reported, never dropped.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.HookRuntime.Fingerprint(System.Byte[])">
+            <summary>
+            Same cheap-but-discriminating fingerprint the recovery tool writes to api_cache.tsv:
+            length + SHA256 of the first and last 64 KiB. Byte-for-byte compatible with the file-based
+            version so a plan produced offline can be validated against in-memory bytes.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.IlHookContext">
+            <summary>Everything a transpiler may need about the method it is rewriting.</summary>
+        </member>
+        <member name="P:NativeILHook.IlHookContext.FullName">
+            <summary>Readable name from methods.tsv (falls back to the normalized AsmResolver name).</summary>
+        </member>
+        <member name="P:NativeILHook.IlHookContext.Callees">
+            <summary>
+            One level of direct calls made by this method (from calls.tsv). Every callee body is a
+            visible stub in on-demand mode; use these rows to find call sites, not callee IL.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.IlHookContext.IsLowFidelity">
+            <summary>True when body_status is not "recovered" or unresolved.tsv lists lost semantics here.</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookContext.Anchor(System.Int32)">
+            <summary>Precise native anchor for a 0-based CIL instruction index, or null for synthetic CIL.</summary>
+        </member>
+        <member name="T:NativeILHook.Transpiler">
+            <summary>
+            HarmonyX-style transpiler signature. Operates on the recovered CIL instruction stream; every
+            instruction carries the native RVA of the ISIL instruction that produced it.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.IlHookEngine">
+            <summary>
+            Unified IL-level hook engine for IL2CPP games. This is a RUNTIME library in the HarmonyX
+            sense: it holds every recovered DLL and sidecar in memory, applies Transpiler / CodeMatcher
+            style rewrites in memory, and lowers the changes to native hook sites. It never creates,
+            copies, or modifies any file, and it never writes to GameAssembly.dll - applying a plan is an
+            explicit host action through <see cref="T:NativeILHook.IIlHookDetourBackend"/>.
+            </summary>
+        </member>
+        <member name="P:NativeILHook.IlHookEngine.AllowPlaceholderRemoval">
+            <summary>
+            By default a transpiler may not delete any [UNRESOLVED] marker / opaque proxy call. Hiding
+            lost semantics is worse than an ugly output, so removing them is a hard error unless opted in.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.#ctor(NativeILHook.HookBundle,System.Byte[])">
+            <summary>
+            Initialize from an in-memory <see cref="T:NativeILHook.HookBundle"/>. No filesystem access whatsoever.
+            <paramref name="gameAssemblyBytes"/> may carry raw GameAssembly.dll PE bytes for the
+            read-only 14-byte instruction-boundary analysis; when absent the sidecar's native_bytes
+            column is used instead.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.#ctor(System.String,System.String)">
+            <summary>
+            Offline/build-time convenience: read a recovery output directory into a memory bundle.
+            Runtime plugins should embed the bundle and use the <see cref="T:NativeILHook.HookBundle"/> overload.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.GetPatchedModuleBytes(System.String)">
+            <summary>
+            Serialized bytes of a patched module, produced entirely in memory. Useful for inspection
+            or for hosts that want to ship the modified description layer; never written to disk here.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.ListTargets(System.String)">
+            <summary>List methods that have a native RVA and a recovered body (useful for target discovery).</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Callees(System.String)">
+            <summary>
+            One level of direct calls made by a recovered method (from calls.tsv). The callees' bodies
+            are visible stubs - these rows describe call SITES, not recovered callee implementations.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.IsRecovered(NativeILHook.MethodSpec)">
+            <summary>
+            True when at least one method matching <paramref name="target"/> already has a recovered (not
+            stubbed) IL body in this engine's bundle. Used to decide whether a hook target must be built
+            on demand at runtime before it can be patched.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Callers(System.String)">
+            <summary>Recovered methods that call the given method directly (resolved call sites only).</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Patch(NativeILHook.MethodSpec,NativeILHook.Transpiler)">
+            <summary>Apply a transpiler to every method matching the spec (overloads / shared generics included).</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Patch(NativeILHook.MethodSpec,System.Func{System.Collections.Generic.IEnumerable{NativeILHook.CodeInstruction},System.Collections.Generic.IEnumerable{NativeILHook.CodeInstruction}})">
+            <summary>Overload for transpilers that do not need the context.</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Save">
+            <summary>
+            Produce the in-memory hook plan. Nothing is written to disk and no DLL is copied or
+            modified on the filesystem: the patched assemblies stay in memory (see
+            <see cref="M:NativeILHook.IlHookEngine.GetPatchedModuleBytes(System.String)"/>), and the plan is a plain object.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.Apply(NativeILHook.IIlHookDetourBackend,System.IntPtr)">
+            <summary>Build the plan and hand it to the host's detour backend, entirely in memory.</summary>
+        </member>
+        <member name="M:NativeILHook.IlHookEngine.BuildPlan">
+            <summary>Build (or rebuild) the plan without any filesystem side effects.</summary>
+        </member>
+        <member name="T:NativeILHook.MethodSpec">
+            <summary>Identifies the method(s) a transpiler should be applied to.</summary>
+        </member>
+        <member name="M:NativeILHook.MethodSpec.ByName(System.String)">
+            <summary>"Namespace.Type::Method" (or just "Method" to match by short name).</summary>
+        </member>
+        <member name="M:NativeILHook.MethodSpec.ByRva(System.UInt64)">
+            <summary>Original IL2CPP RVA from methods.tsv - survives AsmResolver token reallocation.</summary>
+        </member>
+        <member name="M:NativeILHook.MethodSpec.ByToken(System.UInt32)">
+            <summary>Original metadata token from methods.tsv.</summary>
+        </member>
+        <member name="M:NativeILHook.MethodSpec.Parse(System.String)">
+            <summary>
+            Parse a CLI-style target: "Namespace.Type::Method", "rva:0x1A2B3C" or "token:0x06000001".
+            </summary>
+        </member>
+        <member name="T:NativeILHook.NativePatcher">
+             <summary>
+             Native-level lowering helpers. Uses Iced only for instruction-boundary decoding: an inline hook
+             must overwrite whole instructions, never half of one. Anything that would need relocating a
+             RIP-relative operand or a relative branch is flagged, not silently rewritten.
+            
+             This class is pure analysis: it does not read or write the game's memory and does not touch
+             the filesystem. Application is done only through <see cref="T:NativeILHook.IIlHookDetourBackend"/>.
+             </summary>
+        </member>
+        <member name="F:NativeILHook.NativePatcher.X64JumpLength">
+            <summary>FF 25 00 00 00 00 + 8-byte absolute target on x64.</summary>
+        </member>
+        <member name="F:NativeILHook.NativePatcher.X86JumpLength">
+            <summary>E9 + rel32 on x86.</summary>
+        </member>
+        <member name="M:NativeILHook.NativePatcher.Analyze(System.String,System.UInt64,System.Int32)">
+            <summary>
+            Decode the original bytes at <paramref name="va"/> until a whole number of instructions
+            covers the jump stub. Refuses (rather than guesses) on invalid opcodes, relative branches
+            and RIP-relative operands - the caller must use a real detour backend for those.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.RuntimeRecovery">
+             <summary>
+             Runs the Cpp2IL <c>dll_il_recovery</c> pipeline IN PROCESS, so a consumer can recover a method's
+             IL at runtime without a separate CLI build step. Given the game's GameAssembly.dll bytes +
+             global-metadata.dat bytes + Unity version, it produces an in-memory <see cref="T:NativeILHook.HookBundle"/>
+             that the hook engine can load directly.
+            
+             The recovery pipeline itself writes its intermediate sidecar TSVs and DLLs to a throwaway temp
+             directory; only the resulting bundle is kept in memory. GameAssembly.dll is never modified and no
+             file is left behind.
+            
+             Implementation note: Cpp2IL.Core keeps its analysis context in static state
+             (<see cref="F:Cpp2IL.Core.Cpp2IlApi.CurrentAppContext"/>), so this type is single-instance / single-threaded
+             per process. Each <see cref="M:NativeILHook.RuntimeRecovery.Recover(System.String[])"/> reloads the loaded binary and re-runs the on-demand
+             recovery for the requested specs; call <see cref="M:NativeILHook.RuntimeRecovery.Dispose"/> (or <see cref="M:NativeILHook.HookRuntime.Reset"/>)
+             to release the held context.
+             </summary>
+        </member>
+        <member name="M:NativeILHook.RuntimeRecovery.RecoverDescriptionLayer">
+            <summary>
+            Build the bare description-layer bundle: every assembly / type / method definition is emitted
+            as a stub but no IL body is recovered. This is the catalogue the hook engine needs so
+            <see cref="M:NativeILHook.HookRuntime.ListTargets(System.String)"/> and method matching work before any specific method is
+            recovered. Uses a sentinel target that matches nothing, so the expensive body analysis is
+            skipped entirely.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.RuntimeRecovery.Recover(System.String[])">
+            <summary>
+            Build a recovery bundle for the given Cpp2IL target specs (e.g. "Namespace.Type::Method",
+            "Method", "rva:0x1A2B3C", "token:0x06001234"). Each spec resolves to its own recovered IL
+            body; the full description layer is always rebuilt (Cpp2IL's design), so the returned bundle
+            is self-contained and can be loaded into a fresh hook engine directly.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.RuntimeRecovery.CreateScratchDir">
+            <summary>
+            Resolve a writable scratch directory for the throwaway recovery output. The Cpp2IL pipeline
+            must write its sidecar TSVs + DLLs to disk, but the resulting <see cref="T:NativeILHook.HookBundle"/> is the
+            only thing we keep (in memory). Try several candidate roots in order and use the first one we
+            can actually create a unique sub-directory under, so we work both in a normal game process
+            (writable %TEMP% and CWD) and in restricted sandboxes (only the working directory is writable).
+            </summary>
+        </member>
+        <member name="T:NativeILHook.CallRow">
+            <summary>
+            One direct call made by a recovered method. Produced by the recovery tool's --call-depth 1
+            (on-demand mode default). In on-demand mode only the caller's body is recovered: CalleeBody is
+            "stub" for every callee, so a hook on the call site never assumes the callee's IL was
+            translated. "full-run" rows come from a full recovery with an explicitly enabled call graph;
+            their callee status must be read from methods.tsv body_status.
+            </summary>
+        </member>
+        <member name="T:NativeILHook.SidecarIndex">
+             <summary>
+             In-memory index over the sidecar maps produced by dll_il_recovery. methods.tsv gives the
+             original metadata token / RVA / VA (output DLL tokens are reallocated and must never be used
+             for runtime lookup). cilmap.tsv gives the exact CilMethodBody.Instructions index range emitted
+             by each ISIL instruction - this is what makes an IL-level patch lowerable to a native address.
+            
+             All data comes from a <see cref="T:NativeILHook.HookBundle"/> held in memory. No file is opened here.
+             </summary>
+        </member>
+        <member name="P:NativeILHook.SidecarIndex.Source">
+            <summary>Description of the in-memory data source (bundle name), not a filesystem path.</summary>
+        </member>
+        <member name="P:NativeILHook.SidecarIndex.SourceDirectory">
+            <summary>Compatibility alias for older callers; no longer a filesystem path.</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.NormalizeMethodName(System.String)">
+            <summary>
+            The recovery tool writes "Namespace.Type::Method"; AsmResolver writes "ReturnType Namespace.Type::Method(args)".
+            Normalize both to "Namespace.Type::Method" so they can be joined.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.Load(NativeILHook.HookBundle)">
+            <summary>Build the index entirely from a memory bundle.</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.Load(System.String)">
+            <summary>
+            Build-time / offline convenience: read a recovery output directory into a memory bundle.
+            Runtime plugins should embed the bundle instead (see <see cref="T:NativeILHook.HookBundle"/>).
+            </summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.ReadCacheValue(NativeILHook.HookBundle,System.String)">
+            <summary>Read a TSV value row from api_cache.tsv held in memory.</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.CalleesOf(System.String)">
+            <summary>One level of direct calls made by <paramref name="callerKey"/>. Empty when calls.tsv is absent.</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.CallersOf(System.String)">
+            <summary>Recovered callers that call <paramref name="calleeKey"/> directly (resolved calls only).</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.HasUnresolvedSites(System.String)">
+            <summary>True when unresolved.tsv has at least one lost-semantics site in this method.</summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.HasRecoveredBody(System.String)">
+            <summary>
+            False when methods.tsv says this method has no recovered IL (on-demand stub, module skipped
+            by default, or a failed analysis). Returns true when methods.tsv has no status column, so
+            older outputs stay usable.
+            </summary>
+        </member>
+        <member name="M:NativeILHook.SidecarIndex.AnchorAt(System.String,System.Int32)">
+            <summary>Find the precise native anchor for a 0-based CIL instruction index.</summary>
+        </member>
+    </members>
+</doc>

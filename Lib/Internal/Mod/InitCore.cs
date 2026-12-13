@@ -1,19 +1,11 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
-using CustomizeLib.BepInEx.Internal.CoreTasks;
-using CustomizeLib.BepInEx.Internal.Datas;
-using HarmonyLib;
 using Mono.Cecil;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace CustomizeLib.BepInEx.Internal.Mod
 {
-    [BepInPriority(BepInPriority.Low - 1)]
+    [BepInPriority(BepInPriority.Low)]
     [BepInPlugin(ModInfo.PreInit_GUID, ModInfo.PreInit_NAME, ModInfo.PreInit_VER)]
     internal class InitCore : BasePlugin
     {
@@ -29,11 +21,9 @@ namespace CustomizeLib.BepInEx.Internal.Mod
                     TryLoadDll(file);
             }
 
-            LibData.Instance.Logger = Log;
-
-            var methods = Utils.TypeUtils.GetAllMethods(
-                types: Utils.TypeUtils.GetAllDerivedTypes<IInitTask>(Utils.TypeUtils.GetAllAssemblies()),
-                filter: (t) => Utils.TypeUtils.TryGetMethodWithFlag(t, "RunAll", Utils.TypeUtils.DefaultDeclaredOnly));
+            var methods = Utils.Type.GetAllMethods(
+                types: Utils.Type.GetAllDerivedTypes<IInitTask>(Utils.Type.GetAllAssemblies()),
+                filter: (t) => Utils.Type.TryGetMethodWithFlag(t, "RunAll", Utils.Type.DefaultDeclaredOnly));
             foreach (var method in methods)
             {
                 try
@@ -60,7 +50,7 @@ namespace CustomizeLib.BepInEx.Internal.Mod
             {
                 var asmName = AssemblyName.GetAssemblyName(path);
 
-                foreach (var asm in Utils.TypeUtils.GetAllAssemblies())
+                foreach (var asm in Utils.Type.GetAllAssemblies())
                     if (AssemblyName.ReferenceMatchesDefinition(asm.GetName(), asmName))
                         return;
 
@@ -71,7 +61,6 @@ namespace CustomizeLib.BepInEx.Internal.Mod
                     InMemory = true
                 });
 
-                Logger.LogInfo($"{assembly.FullName}");
                 if (assembly.CustomAttributes.Any(attr => attr.AttributeType.FullName == typeof(CuLibLoad).FullName))
                     Assembly.LoadFrom(path);
             }

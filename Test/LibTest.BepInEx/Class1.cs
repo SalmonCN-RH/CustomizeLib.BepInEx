@@ -2,20 +2,20 @@
 using BepInEx.Unity.IL2CPP;
 using CustomizeLib.BepInEx;
 using HarmonyLib;
+using Il2CppInterop.Runtime;
 using Il2CppInterop.Runtime.Injection;
 using System.Reflection;
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace SuperFurnameMod.BepInEx
+[assembly: CuLibLoad]
+namespace LibTest.BepInEx
 {
-    [BepInPlugin("salmon.superfurnacemod", "SuperFurnaceMod", "1.0")]
-    public sealed class SuperFurnaceMod : BasePlugin
+    public class Core : ILoadTask
     {
-        public override void Load()
+        public void OnLoad()
         {
-            Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
-            // ClassInjector.RegisterTypeInIl2Cpp<MyBrainBehaviour>();
+
         }
     }
 
@@ -45,14 +45,4 @@ namespace SuperFurnameMod.BepInEx
     //    }
     //}
 
-    [HarmonyPatch(typeof(SuperFurnace))]
-    public static class SuperFurnacePatch
-    {
-        [HarmonyPatch(nameof(SuperFurnace.Near))]
-        [HarmonyPrefix]
-        public static bool PreNear()
-        {
-            return false;
-        }
-    }
 }

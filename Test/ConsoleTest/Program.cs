@@ -1,47 +1,39 @@
 ﻿using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text.Json;
 
 namespace ConsoleTest
 {
     public class Program
     {
-        public delegate int MyFuncDelegate(int x);
+        internal struct CustomPlantSkinFromFile
+        {
+            public int Id { get; set; }
+            public string PrefabName { get; set; }
+            public string PreviewName { get; set; }
+            public Dictionary<int, List<string>> BulletSkins { get; set; }
+        }
 
         public static void Main(string[] args)
         {
-            var m = ((Delegate)MyFunc).Method;
-            RuntimeHelpers.PrepareMethod(m.MethodHandle);
-            var ptr = m.MethodHandle.GetFunctionPointer();
+            var strc = new CustomPlantSkinFromFile()
+            {
+                Id = 0,
+                PrefabName = "TestName",
+                PreviewName = "TestPName",
+                BulletSkins = new()
+                {
+                    [111] = ["MyName"]
+                }
+            };
 
-            var d = Marshal.GetDelegateForFunctionPointer<MyFuncDelegate>(ptr);
-            Console.WriteLine(d(0));
-
-            foreach (var method in typeof(IMyInterface).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-                Console.WriteLine($"{method.Name} {SubStringTail(method.Name, ".")}");
-
-            Console.WriteLine($"{typeof(int).Assembly.GetName().Name} {typeof(int).Namespace} {typeof(int).Name}");
+            var options = new JsonSerializerOptions()
+            {
+                WriteIndented = true
+            };
+            Console.WriteLine(JsonSerializer.Serialize(strc, options));
         }
 
-        public static int MyFunc(int x)
-        {
-            Console.WriteLine(x);
-            return x + 10;
-        }
-
-        public static string SubStringTail(string s, string sub) => s[(s.LastIndexOf(sub) + 1)..];
-    }
-
-    public interface IMyInterface
-    {
-        public void A();
-        public void B();
-    }
-
-    public class MyClass : IMyInterface
-    {
-        void IMyInterface.A() { }
-
-        public void B() { }
     }
 }

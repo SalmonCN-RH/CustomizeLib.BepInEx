@@ -39,7 +39,7 @@ namespace CustomizeLib.BepInEx
         /// <param name="containBase">是否包含基类</param>
         /// <returns>是否是子类</returns>
         public static bool IsSubTypeOf(this object obj, Type type, bool containBase = true) =>
-            Utils.TypeUtils.IsSubTypeOf(obj.GetType(), type, containBase);
+            Utils.Type.IsSubTypeOf(obj.GetType(), type, containBase);
 
         /// <summary>
         /// 判断 <paramref name="obj"/> 是否是 <typeparamref name="TBase"/> 的子类
@@ -49,6 +49,6 @@ namespace CustomizeLib.BepInEx
         /// <param name="containBase">是否包含基类</param>
         /// <returns>是否是子类</returns>
         public static bool IsSubTypeOf<TBase>(this object obj, bool containBase = true) =>
-            Utils.TypeUtils.IsSubTypeOf(obj.GetType(), typeof(TBase), containBase);
+            Utils.Type.IsSubTypeOf(obj.GetType(), typeof(TBase), containBase);
     }
 }
