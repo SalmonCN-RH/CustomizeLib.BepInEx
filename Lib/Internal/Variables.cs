@@ -30,6 +30,8 @@ namespace CustomizeLib.BepInEx.Internal
             DataStore.Get<Dictionary<(BuffType Type, ID Id), CustomBuff>>("Register.CustomBuffs", LibFormatter.Instance).WithDefaultValue([]);
         public static StoreDataBox<Dictionary<PlantType, List<(int idx, CustomPlantSkinData skin)>>> CustomPlantSkins =
             DataStore.Get<Dictionary<PlantType, List<(int, CustomPlantSkinData)>>>("Register.CustomPlantSkins", LibFormatter.Instance).WithDefaultValue([]);
+        public static StoreDataBox<HashSet<BulletType>> BulletSkinSet =
+            DataStore.Get<HashSet<BulletType>>("Register.CustomSkinSet", LibFormatter.Instance).WithDefaultValue([]);
 
         // cache
         public static StoreDataBox<Dictionary<Type, Dictionary<string, object>>> CacheEnumNameValues =

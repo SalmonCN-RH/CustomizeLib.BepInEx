@@ -13,6 +13,8 @@ namespace ConsoleTest
             public string PrefabName { get; set; }
             public string PreviewName { get; set; }
             public Dictionary<int, List<string>> BulletSkins { get; set; }
+            public string ShootName { get; set; }
+            public string ShootPath { get; set; }
         }
 
         public static void Main(string[] args)
@@ -20,12 +22,11 @@ namespace ConsoleTest
             var strc = new CustomPlantSkinFromFile()
             {
                 Id = 0,
-                PrefabName = "TestName",
-                PreviewName = "TestPName",
-                BulletSkins = new()
-                {
-                    [111] = ["MyName"]
-                }
+                PrefabName = "PrefabName",
+                PreviewName = "PreviewName",
+                BulletSkins = [],
+                ShootName = "MyShootName",
+                ShootPath = "MyShootPath/MyShoot"
             };
 
             var options = new JsonSerializerOptions()

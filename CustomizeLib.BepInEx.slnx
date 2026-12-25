@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Docs/">
+    <File Path="Docs/SkinScript.md" />
+  </Folder>
   <Folder Name="/Test/">
     <Project Path="Test/ConsoleTest/ConsoleTest.csproj" Id="5bb1d90a-798b-484d-a431-d6ab7f24683b" />
     <Project Path="Test/ElectricSuperGatling.BepInEx/ElectricSuperGatling.BepInEx.csproj" Id="99c90ad6-92bb-4cef-ae7d-2c4bbc753647" />

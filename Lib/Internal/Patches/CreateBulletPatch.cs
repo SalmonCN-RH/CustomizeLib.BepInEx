@@ -1,4 +1,4 @@
-﻿using CustomizeLib.BepInEx.Internal.Components;
+﻿using CustomizeLib.BepInEx.Internal.Behaviours;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,16 +15,20 @@ namespace CustomizeLib.BepInEx.Internal.Patches
         internal static void PostSetBullet(Bullet __result)
         {
             if (__result == null || __result.gameObject == null) return;
+            if (!Variables.BulletSkinSet.Value.Contains(__result.theBulletType)) return;
+
             var go = __result.gameObject;
             var data = go.GetComponent<BulletSkinData>();
-            if (data != null) data.Restore();
-            var skinObj = go.transform.Find(BulletSkin.ObjName);
-            if (skinObj != null) UnityObject.Destroy(skinObj.gameObject);
+            if (data != null)
+            {
+                var old = data.SkinObject;
+                data.Restore(__result);
+                if (old != null) UnityObject.Destroy(old.gameObject);
+            }
 
             var skin = go.GetComponent<BulletSkin>();
             if (skin == null) skin = go.AddComponent<BulletSkin>();
-            skin.Generation = __result.EventGeneration;
-            skin.enabled = true;
+            skin.Init(__result);
         }
     }
 }

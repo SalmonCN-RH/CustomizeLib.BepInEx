@@ -3,28 +3,24 @@
   "WorkspaceRootPath": "F:\\vsrepos\\CustomizeLib.BepInEx\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{6D8C54BE-A989-46D6-A0C5-5E3EB4892669}|Test\\Salmon.BepInEx\\Salmon.BepInEx.csproj|f:\\vsrepos\\customizelib.bepinex\\test\\salmon.bepinex\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6D8C54BE-A989-46D6-A0C5-5E3EB4892669}|Test\\Salmon.BepInEx\\Salmon.BepInEx.csproj|solutionrelative:test\\salmon.bepinex\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\resourcesmanagerpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\resourcesmanagerpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\modreg\\rcustomplantskins.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\modreg\\rcustomplantskins.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\tasks\\modreg\\rcustomplants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\tasks\\modreg\\rcustomplants.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\almanacplantmenupatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\almanacplantmenupatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\components\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\components\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{9BDCABC2-764F-41B0-90F9-12C7D7FB6F40}|NewFolder1{9BDCABC2-764F-41B0-90F9-12C7D7FB6F40}|F:\\vsrepos\\CustomizeLib.BepInEx\\Docs\\SkinScript.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview",
+      "RelativeMoniker": "D:0:0:{9BDCABC2-764F-41B0-90F9-12C7D7FB6F40}|NewFolder1{9BDCABC2-764F-41B0-90F9-12C7D7FB6F40}|solutionrelative:Docs\\SkinScript.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownPreview"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\patches\\createbulletpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\patches\\createbulletpatch.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\api.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|f:\\vsrepos\\customizelib.bepinex\\lib\\internal\\behaviours\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6257100A-5CEC-9381-1EE2-6A8413D2FAB8}|Lib\\CustomizeLib.BepInEx_Re.csproj|solutionrelative:lib\\internal\\behaviours\\bulletskindata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,43 +30,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Class1.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Test\\Salmon.BepInEx\\Class1.cs",
-              "RelativeDocumentMoniker": "Test\\Salmon.BepInEx\\Class1.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Test\\Salmon.BepInEx\\Class1.cs",
-              "RelativeToolTip": "Test\\Salmon.BepInEx\\Class1.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAhAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T08:41:56.879Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "RCustomPlants.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
-              "RelativeToolTip": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlants.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAwAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T15:19:03.035Z",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
@@ -79,50 +40,74 @@
               "RelativeDocumentMoniker": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
               "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
               "RelativeToolTip": "Lib\\Internal\\Tasks\\ModReg\\RCustomPlantSkins.cs",
-              "ViewState": "AgIAAHoAAAAAAAAAAADwv5MAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAFoAAAAAAAAAAADgv3AAAAA8AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T10:52:06.447Z",
+              "WhenOpened": "2026-12-20T13:25:41.408Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ResourcesManagerPatch.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\ResourcesManagerPatch.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\ResourcesManagerPatch.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\ResourcesManagerPatch.cs",
+              "RelativeToolTip": "Lib\\Internal\\Patches\\ResourcesManagerPatch.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAA8wCMAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T11:36:44.379Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AlmanacPlantMenuPatch.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\AlmanacPlantMenuPatch.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\AlmanacPlantMenuPatch.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\AlmanacPlantMenuPatch.cs",
+              "RelativeToolTip": "Lib\\Internal\\Patches\\AlmanacPlantMenuPatch.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T11:33:25.797Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BulletSkinData.cs",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Behaviours\\BulletSkinData.cs",
+              "RelativeDocumentMoniker": "Lib\\Internal\\Behaviours\\BulletSkinData.cs",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Behaviours\\BulletSkinData.cs",
+              "RelativeToolTip": "Lib\\Internal\\Behaviours\\BulletSkinData.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T09:35:00.357Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "BulletSkinData.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Components\\BulletSkinData.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Components\\BulletSkinData.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Components\\BulletSkinData.cs",
-              "RelativeToolTip": "Lib\\Internal\\Components\\BulletSkinData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T10:51:15.904Z",
-              "OwnerCaption": "%2"
+              "Title": "SkinScript.md [\u9884\u89C8]",
+              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Docs\\SkinScript.md",
+              "RelativeDocumentMoniker": "Docs\\SkinScript.md",
+              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Docs\\SkinScript.md [\u9884\u89C8]",
+              "RelativeToolTip": "Docs\\SkinScript.md [\u9884\u89C8]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-12-20T04:52:56.846Z",
+              "EditorCaption": " [\u9884\u89C8]",
+              "OwnerCaption": "%3"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "CreateBulletPatch.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\CreateBulletPatch.cs",
-              "RelativeDocumentMoniker": "Lib\\Internal\\Patches\\CreateBulletPatch.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\Internal\\Patches\\CreateBulletPatch.cs",
-              "RelativeToolTip": "Lib\\Internal\\Patches\\CreateBulletPatch.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA2AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-12T10:44:16.974Z",
-              "OwnerCaption": "%2"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
             },
             {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "API.cs",
-              "DocumentMoniker": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\API.cs",
-              "RelativeDocumentMoniker": "Lib\\API.cs",
-              "ToolTip": "F:\\vsrepos\\CustomizeLib.BepInEx\\Lib\\API.cs",
-              "RelativeToolTip": "Lib\\API.cs",
-              "ViewState": "AgIAAI0AAAAAAAAAAAA0wLsAAABGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T09:34:45.985Z",
-              "OwnerCaption": "%2"
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
             }
           ]
         }

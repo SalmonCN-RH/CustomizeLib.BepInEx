@@ -3,7 +3,6 @@ F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\ConsoleTest.de
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\ConsoleTest.runtimeconfig.json
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\ConsoleTest.dll
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\ConsoleTest.pdb
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.csproj.AssemblyReference.cache
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.GeneratedMSBuildEditorConfig.editorconfig
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.AssemblyInfoInputs.cache
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.AssemblyInfo.cs
@@ -15,16 +14,4 @@ F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.pd
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleTest.genruntimeconfig.cache
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ref\ConsoleTest.dll
 F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\obj\Debug\net6.0\ConsoleT.0EB5926D.Up2Date
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AsmResolver.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AsmResolver.DotNet.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AsmResolver.PE.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AsmResolver.PE.File.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AssetRipper.CIL.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\AssetRipper.Primitives.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\Cpp2IL.Core.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\Disarm.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\Gee.External.Capstone.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\Iced.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\LibCpp2IL.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\StableNameDotNet.dll
-F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\WasmDisassembler.dll
+F:\vsrepos\CustomizeLib.BepInEx\Test\ConsoleTest\bin\Debug\net6.0\ConsoleTest.runtimeconfig.dev.json

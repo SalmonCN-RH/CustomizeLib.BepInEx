@@ -10,8 +10,8 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
 {
     internal static class RegHelper
     {
-        internal static GameAppEvent RegisterTime => GameAppEvent.PostStart;
-        internal static GameAppEvent LateRegisterTime => GameAppEvent.PostStart;
+        internal static GameAppEvent RegisterTime => GameAppEvent.PostStart | GameAppEvent.ExecuteWhenFirst;
+        internal static GameAppEvent LateRegisterTime => GameAppEvent.PostStart | GameAppEvent.ExecuteWhenFirst;
 
         /// <summary>
         /// 通过特性注册

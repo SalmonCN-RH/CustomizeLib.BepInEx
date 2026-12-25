@@ -209,10 +209,10 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
         private sealed class AdvancedBuff : IProcessBuff
         {
             public void Desc(int id, string desc) => TravelDictionary.advancedBuffsText[(AdvBuff)id] = desc;
-            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<AdvBuff>(new()
+            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<AdvBuff>(Utils.EnumInjector.PrepareDic(new()
             {
                 [$"CustomBuff_AdvBuff_{id}"] = id
-            });
+            }));
             public void Other(CustomBuff buff) 
             {
                 if (buff.Icon.TryGetPlantIcon(out var plant))
@@ -225,10 +225,10 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
         private sealed class UnlockBuff : IProcessBuff
         {
             public void Desc(int id, string desc) => TravelDictionary.unlocksText[(TravelUnlocks)id] = desc;
-            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<TravelUnlocks>(new()
+            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<TravelUnlocks>(Utils.EnumInjector.PrepareDic(new()
             {
                 [$"CustomBuff_TravelUnlocks_{id}"] = id
-            });
+            }));
             public void Other(CustomBuff buff) { }
         }
         #endregion
@@ -237,10 +237,10 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
         private sealed class UltimateBuff : IProcessBuff
         {
             public void Desc(int id, string desc) => TravelDictionary.ultimateBuffsText[(UltiBuff)id] = desc;
-            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<UltiBuff>(new()
+            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<UltiBuff>(Utils.EnumInjector.PrepareDic(new()
             {
                 [$"CustomBuff_UltiBuff_{id}"] = id
-            });
+            }));
             public void Other(CustomBuff buff) { }
         }
         #endregion
@@ -249,10 +249,10 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
         private sealed class DeBuff : IProcessBuff
         {
             public void Desc(int id, string desc) { }
-            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<TravelDebuff>(new()
+            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<TravelDebuff>(Utils.EnumInjector.PrepareDic(new()
             {
                 [$"CustomBuff_TravelDebuff_{id}"] = id
-            });
+            }));
             public void Other(CustomBuff buff) { }
         }
         #endregion
@@ -261,10 +261,10 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
         private sealed class Invest : IProcessBuff
         {
             public void Desc(int id, string desc) { }
-            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<InvestBuff>(new()
+            public void InjectEnum(int id) => EnumInjector.InjectEnumValues<InvestBuff>(Utils.EnumInjector.PrepareDic(new()
             {
                 [$"CustomBuff_InvestBuff_{id}"] = id
-            });
+            }));
             public void Other(CustomBuff buff) { }
         }
         #endregion

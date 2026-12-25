@@ -12,7 +12,7 @@
         {
             // 初始化控制台
             Utils.Console.SetOutputEncoding();
-
+            
             Register();
         }
 

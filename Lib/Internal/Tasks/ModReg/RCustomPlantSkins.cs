@@ -1,10 +1,12 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using UnityEngine;
+using CustomizeLib.BepInEx.Internal.Components.ScriptSkin;
 
 namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
 {
@@ -28,51 +30,9 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
                     RegisterPlantSkin(value);
                 });
             }));
-
-            IGameAppEvent.AddCallback(new(RegHelper.LateRegisterTime, () =>
-            {
-                string skinPath = Path.Combine(Directory.GetParent(Application.dataPath)!.FullName, "BepInEx", "plugins", "Skin");
-                if (!Directory.Exists(skinPath)) Directory.CreateDirectory(skinPath);
-                var options = new JsonSerializerOptions()
-                {
-                    WriteIndented = true
-                };
-                foreach (var path in Directory.GetFiles(skinPath, "*", SearchOption.AllDirectories))
-                {
-                    try
-                    {
-                        var bundle = AssetBundle.LoadFromFile(path);
-                        if (bundle == null) continue;
-
-                        if (!bundle.TryGetAsset<TextAsset>("config.json", out var textAsset) || textAsset == null)
-                        {
-                            Logger.LogWarning($"Can't find the config.json file in the AssetBundle ({path})");
-                            continue;
-                        }
-                        string config = textAsset.text;
-                        var stru = JsonSerializer.Deserialize<CustomPlantSkinFromFile>(config, options);
-                        RegisterPlantSkin(new()
-                        {
-                            Id = stru.Id,
-                            Prefab = bundle.GetAsset<GameObject>(stru.PrefabName),
-                            Preview = bundle.GetAsset<GameObject>(stru.PreviewName),
-                            BulletSkins = stru.BulletSkins.ToDictionary
-                                (kvp => (BulletType)kvp.Key, kvp => kvp.Value.Select(name => bundle.GetAsset<GameObject>(name)).ToList())
-                        });
-
-                        bundle.Unload(false);
-                    }
-                    catch (Exception e)
-                    {
-                        Logger.LogError(
-                            $"An exception occurred while loading the skin AssetBundle ({path}):\n" +
-                            $"{Utils.Exception.FormatException(e)}");
-                    }
-                }
-            }));
         }
 
-        private static void RegisterPlantSkin(CustomPlantSkinData skin)
+        internal static int RegisterPlantSkin(CustomPlantSkinData skin)
         {
             // 处理 ReousrcesManager 的列表
             var resMgr = GameAPP.resourcesManager;
@@ -82,22 +42,32 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
             if (!resMgr._plantPreviews.TryGetValue(skin.Id, out var previews))
                 resMgr._plantPreviews[skin.Id] = previews = new();
 
-            var originalPrefab = resMgr.plantPrefabs[skin.Id];
-            var originalPreview = resMgr.plantPreviews[skin.Id];
+            resMgr.plantPrefabs.TryGetValue(skin.Id, out var originalPrefab);
+            resMgr.plantPreviews.TryGetValue(skin.Id, out var originalPreview);
 
             var skinPrefab = skin.Prefab;
             var skinPreview = skin.Preview;
 
-            if (prefabs.Count == 0) prefabs.Add(originalPrefab);
-            if (previews.Count == 0) previews.Add(originalPreview);
+            if (prefabs.Count == 0 && originalPrefab != null) prefabs.Add(originalPrefab);
+            if (previews.Count == 0 && originalPreview != null) previews.Add(originalPreview);
 
-            foreach (var comp in originalPrefab.GetComponents<Component>()) 
-                if (skinPrefab.GetComponent(comp.GetIl2CppType()) == null)
-                    skinPrefab.AddComponent(comp.GetIl2CppType());
-            foreach (var comp in originalPreview.GetComponents<Component>())
-                if (skinPreview.GetComponent(comp.GetIl2CppType()) == null)
-                    skinPreview.AddComponent(comp.GetIl2CppType());
+            if (originalPrefab != null)
+            {
+                foreach (var comp in originalPrefab.GetComponents<Component>())
+                    if (skinPrefab.GetComponent(comp.GetIl2CppType()) == null)
+                        skinPrefab.AddComponent(comp.GetIl2CppType());
+            }
 
+            if (originalPreview != null)
+            {
+                foreach (var comp in originalPreview.GetComponents<Component>())
+                    if (skinPreview.GetComponent(comp.GetIl2CppType()) == null)
+                        skinPreview.AddComponent(comp.GetIl2CppType());
+            }
+
+            var baseCount = Math.Max(prefabs.Count, previews.Count);
+            while (prefabs.Count < baseCount) prefabs.Add(originalPrefab ?? skinPrefab);
+            while (previews.Count < baseCount) previews.Add(originalPreview ?? skinPreview);
 
             var idx = prefabs.Count;
             skinPrefab.tag = "Plant";
@@ -116,6 +86,9 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
             list.Add((idx, skin));
             Variables.CustomPlantSkins.Value[skin.Id] = list;
             UpdateIdx(skin.Id, resMgr.plantSkinDic[skin.Id]);
+
+            skin.BulletSkins?.DoAll(kvp => Variables.BulletSkinSet.Value.Add(kvp.Key));
+            return idx;
         }
 
         internal static int ToDicIdx(PlantType pt, int gameIdx) =>
@@ -129,19 +102,34 @@ namespace CustomizeLib.BepInEx.Internal.Tasks.ModReg
             else Variables.Runtime.CurrentSkins.Value.Remove(pt);
         }
 
+        internal static void OnSkinChanged(PlantType plantType, int oldIndex, int newIndex)
+        {
+            if (oldIndex == newIndex) return;
+
+            var oldCustomIndex = ToDicIdx(plantType, oldIndex);
+            var newCustomIndex = ToDicIdx(plantType, newIndex);
+
+            SkinScript.ExecuteSkinSwitch(plantType, oldIndex, entering: false, oldIndex, newIndex);
+            SkinScript.ExecuteSkinSwitch(plantType, newIndex, entering: true, oldIndex, newIndex);
+        }
+
         internal static GameObject? GetBulletSkinPrefab(PlantType pt, BulletType bt)
         {
             if (!Variables.Runtime.CurrentSkins.Value.TryGetValue(pt, out var skin) || skin.BulletSkins.Count <= 0 || !skin.BulletSkins.TryGetValue(bt, out var list)) 
                 return null;
             return list.GetRandomItem();
         }
-    }
 
-    internal struct CustomPlantSkinFromFile
-    {
-        public int Id { get; set; }
-        public string PrefabName { get; set; }
-        public string PreviewName { get; set; }
-        public Dictionary<int, List<string>> BulletSkins { get; set; }
+        internal static Transform FindChild(Transform transform, string name)
+        {
+            for (int i = 0; i < transform.childCount; ++i)
+            {
+                var child = transform.GetChild(i);
+                if (child.name == name) return child;
+                var result = FindChild(child, name);
+                if (result != null) return result;
+            }
+            return null!;
+        }
     }
 }
